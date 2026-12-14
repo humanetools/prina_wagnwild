@@ -1,4 +1,13 @@
 {
-  "$comment": "The content types listed on the home page. Entry pages need no list: a request for a path asks the project which entry lives there (the content type's SEO URL pattern).",
-  "types": []
+  "$comment": "Content types read by the WAG & WILD Next.js storefront.",
+  "types": [
+    "category",
+    "product",
+    "page_home",
+    "page_product_list",
+    "page_product_detail",
+    "global_gnb",
+    "global_footer",
+    "global_style"
+  ]
 }
