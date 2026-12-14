@@ -1,0 +1,4 @@
+import {deliveryUrl} from "../../../lib/prina";
+type Ctx={params:Promise<{path:string[]}>};
+export async function GET(req:Request,{params}:Ctx){const {path}=await params;const u=deliveryUrl(path.map(encodeURIComponent).join("/"),new URL(req.url).search);const r=await fetch(u,{redirect:"follow",cache:"no-store"});const h=new Headers();for(const k of ["content-type","cache-control","etag","last-modified"]) {const v=r.headers.get(k);if(v)h.set(k,v);}return new Response(r.body,{status:r.status,headers:h});}
+export async function POST(req:Request,{params}:Ctx){const {path}=await params;if(path.length!==2||path[0]!=="forms")return new Response(null,{status:405});return new Response(null,{status:307,headers:{location:deliveryUrl(path.map(encodeURIComponent).join("/"),new URL(req.url).search).toString()}});}

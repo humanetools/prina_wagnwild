@@ -1,0 +1,1 @@
+import {listHtml} from "../../lib/prina";import PrinaHtml from "../../components/PrinaHtml";import {notFound} from "next/navigation";export default async function Page(){const data=await listHtml("global_style");if(!data)notFound();return <PrinaHtml data={data}/>;}

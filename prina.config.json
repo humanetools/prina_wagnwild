@@ -1,13 +1,16 @@
 {
-  "$comment": "Content types read by the WAG & WILD Next.js storefront.",
   "types": [
     "category",
     "product",
     "page_home",
     "page_product_list",
     "page_product_detail",
+    "page_about",
+    "page_contact",
+    "page_contact_thanks",
     "global_gnb",
     "global_footer",
-    "global_style"
+    "global_style",
+    "form_contact"
   ]
 }
