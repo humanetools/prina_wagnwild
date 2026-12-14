@@ -1,0 +1,10 @@
+{
+  // Used only to bundle the build and to preview locally (`npm run preview`). Nothing here is deployed:
+  // Prina Cloud publishes the bundle and sets the site's values itself.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "prina-site",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" }
+}

@@ -1,0 +1,61 @@
+# Builds this site and hands the result to Prina Cloud.
+#
+# Every push gets a preview address; the live site changes when the preview is promoted (or right away for the
+# production branch, if the site is set to promote automatically). Prina Cloud also starts this workflow itself —
+# when content is published, and when someone asks for a build.
+#
+# No secret is stored in this repository: the run proves who it is with GitHub's identity token (id-token: write).
+name: Prina site
+
+on:
+  push:
+  workflow_dispatch:
+    inputs:
+      commit:
+        description: Commit to build (default — the branch's newest)
+        required: false
+      deployment:
+        description: Prina deployment id (set by Prina Cloud)
+        required: false
+
+permissions:
+  id-token: write
+  contents: read
+
+concurrency:
+  group: prina-site-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - id: prina
+        uses: humanetools/prina-site-deploy@v1
+        with:
+          phase: start
+          deployment: ${{ inputs.deployment }}
+
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.commit || steps.prina.outputs.commit }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Build
+        shell: bash
+        run: set -o pipefail; npm run build:site 2>&1 | tee build.log
+
+      - if: always() && steps.prina.outputs.deployment
+        uses: humanetools/prina-site-deploy@v1
+        with:
+          phase: finish
+          deployment: ${{ steps.prina.outputs.deployment }}
+          status: ${{ job.status }}
+          output: .open-next/assets
+          worker: .prina/worker

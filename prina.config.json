@@ -1,0 +1,4 @@
+{
+  "$comment": "The content types listed on the home page. Entry pages need no list: a request for a path asks the project which entry lives there (the content type's SEO URL pattern).",
+  "types": []
+}
